@@ -1,0 +1,604 @@
+	Coding
+	
+	Coding for the Soft Landing into Singapore page:
+	
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+	  <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	  <title>Elyff Private Concierge | Soft Landing in Singapore</title>
+	  <link rel="preconnect" href="https://fonts.googleapis.com">
+	  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+	  <style>
+	    :root{
+	      --bg:#07111a;
+	      --bg-2:#0d1823;
+	      --bg-3:#0f2132;
+	      --card:rgba(255,255,255,0.06);
+	      --line:rgba(255,255,255,0.12);
+	      --text:#f5f7fb;
+	      --muted:#b6c0cd;
+	      --gold:#d7b16a;
+	      --gold-soft:#f2dfb0;
+	      --teal:#6fd3d8;
+	      --shadow:0 20px 60px rgba(0,0,0,.35);
+	      --radius:24px;
+	      --max:1280px;
+	    }
+	
+	    *{box-sizing:border-box}
+	    html{scroll-behavior:smooth}
+	    body{
+	      margin:0;
+	      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+	      color:var(--text);
+	      background:
+	        radial-gradient(circle at top left, rgba(215,177,106,.12), transparent 28%),
+	        radial-gradient(circle at top right, rgba(111,211,216,.10), transparent 24%),
+	        linear-gradient(180deg, #07111a 0%, #091420 35%, #061019 100%);
+	      overflow-x:hidden;
+	    }
+	
+	    a{color:inherit;text-decoration:none}
+	    img{max-width:100%;display:block}
+	    .container{width:min(calc(100% - 40px), var(--max));margin:0 auto}
+	    .section{padding:96px 0;position:relative}
+	    .eyebrow{
+	      display:inline-flex;align-items:center;gap:10px;
+	      font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+	      color:var(--gold-soft);margin-bottom:18px
+	    }
+	    .eyebrow::before{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+	    h1,h2,h3,h4{margin:0 0 16px}
+	    h1,h2{font-family:"Cormorant Garamond", serif;letter-spacing:.01em}
+	    h1{font-size:clamp(52px,8vw,96px);line-height:.92;font-weight:600}
+	    h2{font-size:clamp(38px,5vw,62px);line-height:1}
+	    h3{font-size:22px;line-height:1.2}
+	    p{margin:0;color:var(--muted);line-height:1.75;font-size:16px}
+	
+	    .btn{
+	      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+	      padding:16px 24px;border-radius:999px;border:1px solid transparent;
+	      font-weight:600;transition:.25s ease;cursor:pointer
+	    }
+	    .btn-primary{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#12202d;box-shadow:0 10px 30px rgba(215,177,106,.24)}
+	    .btn-primary:hover{transform:translateY(-2px)}
+	    .btn-secondary{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+	    .btn-secondary:hover{background:rgba(255,255,255,.06)}
+	
+	    header{
+	      position:sticky;top:0;z-index:50;
+	      backdrop-filter:blur(18px);
+	      background:rgba(7,17,26,.6);
+	      border-bottom:1px solid rgba(255,255,255,.06)
+	    }
+	    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+	    .brand{display:flex;align-items:center;gap:14px}
+	    .logo-wrap{
+	      width:54px;height:54px;border-radius:16px;padding:8px;
+	      background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+	      border:1px solid rgba(255,255,255,.1)
+	    }
+	    .brand-text strong{display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+	    .brand-text span{display:block;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+	    .nav-links{display:flex;gap:26px;align-items:center;font-size:14px;color:#d7deea}
+	    .nav-links a{position:relative}
+	    .nav-links a::after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:var(--gold);transition:.25s ease}
+	    .nav-links a:hover::after{width:100%}
+	    .nav-cta{display:flex;gap:12px;align-items:center}
+	
+	    .hero{padding:56px 0 30px;position:relative;overflow:hidden}
+	    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+	    .hero-copy p{max-width:690px;font-size:18px}
+	    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+	    .hero-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;max-width:760px}
+	    .badge{
+	      background:rgba(255,255,255,.04);border:1px solid var(--line);padding:18px 18px;border-radius:20px;
+	      box-shadow:var(--shadow)
+	    }
+	    .badge strong{display:block;font-size:24px;color:#fff;margin-bottom:4px}
+	    .badge span{font-size:13px;color:var(--muted)}
+	
+	    .hero-card{
+	      position:relative;border-radius:32px;overflow:hidden;min-height:700px;
+	      border:1px solid rgba(255,255,255,.10);
+	      background:
+	        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+	        radial-gradient(circle at 20% 20%, rgba(111,211,216,.18), transparent 28%),
+	        radial-gradient(circle at 80% 30%, rgba(215,177,106,.16), transparent 24%),
+	        linear-gradient(160deg, #102235 0%, #091522 55%, #07111a 100%);
+	      box-shadow:var(--shadow)
+	    }
+	    .hero-overlay{
+	      position:absolute;inset:0;
+	      background:
+	        linear-gradient(180deg, rgba(5,11,19,0.08) 0%, rgba(5,11,19,.55) 62%, rgba(5,11,19,.92) 100%),
+	        url('/mnt/data/Logo.jpg') center 12%/180px no-repeat;
+	      opacity:.9
+	    }
+	    .hero-panel{
+	      position:absolute;left:26px;right:26px;bottom:26px;display:grid;gap:18px;
+	    }
+	    .glass{
+	      background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+	      border-radius:24px;padding:22px;backdrop-filter:blur(12px)
+	    }
+	    .signal{display:flex;align-items:center;justify-content:space-between;gap:12px}
+	    .signal .dot{width:10px;height:10px;border-radius:50%;background:#71e9b6;box-shadow:0 0 0 10px rgba(113,233,182,.10)}
+	    .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+	    .mini-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+	    .mini-card small{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:11px}
+	    .mini-card strong{display:block;margin-top:6px;font-size:18px}
+	
+	    .trustbar{padding-top:18px}
+	    .trust-row{
+	      display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:16px
+	    }
+	    .trust-item{padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+	    .trust-item strong{display:block;margin-bottom:4px}
+	
+	    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+	    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+	    .card{
+	      position:relative;padding:28px;border-radius:28px;background:var(--card);
+	      border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden
+	    }
+	    .card::before{
+	      content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 38%);pointer-events:none
+	    }
+	    .icon{
+	      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+	      background:linear-gradient(135deg,rgba(215,177,106,.18),rgba(111,211,216,.12));
+	      border:1px solid rgba(255,255,255,.1);margin-bottom:18px;font-weight:700;color:var(--gold-soft)
+	    }
+	    ul.clean{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+	    ul.clean li{display:flex;gap:10px;color:var(--muted)}
+	    ul.clean li::before{content:"•";color:var(--gold);font-weight:800}
+	
+	    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+	    .panel{
+	      padding:30px;border-radius:28px;background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:var(--shadow)
+	    }
+	
+	    .steps{display:grid;gap:18px;margin-top:22px}
+	    .step{display:grid;grid-template-columns:82px 1fr;gap:18px;padding:22px;border-radius:24px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+	    .step-no{
+	      width:82px;height:82px;border-radius:24px;display:grid;place-items:center;
+	      background:linear-gradient(135deg,rgba(215,177,106,.18),rgba(111,211,216,.10));
+	      color:var(--gold-soft);font-size:26px;font-family:"Cormorant Garamond", serif;font-weight:700
+	    }
+	
+	    .corridor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+	    .corridor .card strong{font-size:18px}
+	
+	    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+	    .pricing .card h3{font-family:"Cormorant Garamond", serif;font-size:32px;margin-bottom:6px}
+	    .price{font-size:36px;font-weight:800;color:#fff;margin:10px 0 14px}
+	
+	    .faq{display:grid;gap:14px}
+	    details{
+	      background:rgba(255,255,255,.035);border:1px solid var(--line);padding:18px 22px;border-radius:20px
+	    }
+	    summary{cursor:pointer;font-weight:600;color:#f3f5f8}
+	    details p{margin-top:12px}
+	
+	    .contact-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+	    form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+	    .full{grid-column:1 / -1}
+	    input,select,textarea{
+	      width:100%;padding:15px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+	      background:rgba(255,255,255,.04);color:#fff;font:inherit;outline:none
+	    }
+	    textarea{min-height:140px;resize:vertical}
+	    input::placeholder, textarea::placeholder{color:#99a7b7}
+	
+	    footer{padding:34px 0 54px;border-top:1px solid rgba(255,255,255,.08)}
+	    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr .8fr;gap:24px}
+	    .footer-grid a,.footer-grid p{font-size:14px}
+	    .footer-grid strong{display:block;margin-bottom:12px;color:#fff}
+	    .copyright{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+	
+	    @media (max-width: 1100px){
+	      .hero-grid,.split,.contact-wrap,.footer-grid{grid-template-columns:1fr}
+	      .trust-row,.grid-4,.pricing,.corridor{grid-template-columns:repeat(2,1fr)}
+	      .grid-3{grid-template-columns:1fr 1fr}
+	      .nav-links{display:none}
+	    }
+	
+	    @media (max-width: 760px){
+	      .section{padding:72px 0}
+	      .container{width:min(calc(100% - 28px), var(--max))}
+	      .hero{padding-top:26px}
+	      .hero-badges,.trust-row,.grid-3,.grid-4,.pricing,.corridor,.mini-grid,form{grid-template-columns:1fr}
+	      .nav-cta .btn-secondary{display:none}
+	      .step{grid-template-columns:1fr}
+	      .step-no{width:64px;height:64px;border-radius:18px}
+	      .hero-card{min-height:560px}
+	    }
+	  </style>
+	</head>
+	<body>
+	  <header>
+	    <div class="container nav">
+	      <a href="#top" class="brand">
+	        <div class="logo-wrap"><img src="/mnt/data/Logo.jpg" alt="Elyff Concierge logo"></div>
+	        <div class="brand-text">
+	          <strong>Elyff Concierge</strong>
+	          <span>Private Concierge & Relocation Services</span>
+	        </div>
+	      </a>
+	      <nav class="nav-links">
+	        <a href="#why-singapore">Why Singapore</a>
+	        <a href="#services">Services</a>
+	        <a href="#networking">Networking</a>
+	        <a href="#arrival-package">Arrival Package</a>
+	        <a href="#contact">Contact</a>
+	      </nav>
+	      <div class="nav-cta">
+	        <a class="btn btn-secondary" href="https://www.elyffconcierge.com" target="_blank" rel="noopener">Visit ElyffConcierge.com</a>
+	        <a class="btn btn-primary" href="#contact">Private Consultation</a>
+	      </div>
+	    </div>
+	  </header>
+	
+	  <main id="top">
+	    <section class="hero">
+	      <div class="container hero-grid">
+	        <div class="hero-copy">
+	          <div class="eyebrow">Elyff Private Concierge • Singapore</div>
+	          <h1>Your Soft Landing<br>in Singapore.</h1>
+	          <p>
+	            Discreet relocation and lifestyle services for global investors and families. In times of geopolitical uncertainty, the world's most discerning investors look for stability, security, and trusted financial hubs. Elyff delivers a calm, private, fully managed Singapore arrival experience.
+	          </p>
+	          <div class="hero-actions">
+	            <a class="btn btn-primary" href="#contact">Private Consultation</a>
+	            <a class="btn btn-secondary" href="#why-singapore">Discover More</a>
+	          </div>
+	          <div class="hero-badges">
+	            <div class="badge"><strong>Singapore</strong><span>stable global financial hub</span></div>
+	            <div class="badge"><strong>Private</strong><span>discreet family relocation support</span></div>
+	            <div class="badge"><strong>End-to-end</strong><span>arrival, home, school, lifestyle, business</span></div>
+	          </div>
+	        </div>
+	        <div class="hero-card">
+	          <div class="hero-overlay"></div>
+	          <div class="hero-panel">
+	            <div class="glass signal">
+	              <div>
+	                <div class="eyebrow" style="margin-bottom:8px">Signature Positioning</div>
+	                <strong style="font-size:24px;display:block">A discreet relocation partner for investors and families</strong>
+	                <p style="margin-top:8px">From airport arrival to property sourcing, school placement, household staffing, and business setup support.</p>
+	              </div>
+	              <div class="dot"></div>
+	            </div>
+	            <div class="mini-grid">
+	              <div class="mini-card">
+	                <small>Arrival</small>
+	                <strong>VIP Entry</strong>
+	                <p>Meet-and-greet, immigration handling, luxury transfer.</p>
+	              </div>
+	              <div class="mini-card">
+	                <small>Living</small>
+	                <strong>Property Search</strong>
+	                <p>Luxury apartments, landed homes, serviced residences.</p>
+	              </div>
+	              <div class="mini-card">
+	                <small>Family</small>
+	                <strong>School Placement</strong>
+	                <p>Shortlisting, tours, admissions coordination, support.</p>
+	              </div>
+	              <div class="mini-card">
+	                <small>Business</small>
+	                <strong>Setup Support</strong>
+	                <p>Incorporation, banking introductions, family office advisory.</p>
+	              </div>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	
+	      <div class="container trustbar">
+	        <div class="trust-row" id="why-singapore">
+	          <div class="trust-item">
+	            <strong>Political & Economic Stability</strong>
+	            <p>Strong governance, transparent regulation, and a secure environment for global investors.</p>
+	          </div>
+	          <div class="trust-item">
+	            <strong>Global Financial Hub</strong>
+	            <p>Leading international banks, asset managers, and investment funds operate from Singapore.</p>
+	          </div>
+	          <div class="trust-item">
+	            <strong>Family Office Ecosystem</strong>
+	            <p>A major hub for family offices and wealth structuring, including investor-focused pathways.</p>
+	          </div>
+	          <div class="trust-item">
+	            <strong>Exceptional Quality of Life</strong>
+	            <p>World-class healthcare, education, safety, and an ideal family environment.</p>
+	          </div>
+	        </div>
+	      </div>
+	    </section>
+	
+	    <section class="section" style="padding-top:20px">
+	      <div class="container split">
+	        <div>
+	          <div class="eyebrow">Strategic Advantage</div>
+	          <h2>Why Singapore</h2>
+	          <p>Singapore is widely recognised as one of the world's most stable financial centres. For internationally mobile families, it offers a powerful combination of legal clarity, wealth infrastructure, safety, and lifestyle quality.</p>
+	        </div>
+	        <div class="panel" style="padding:0;overflow:hidden">
+	          <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1400&q=80" alt="Singapore skyline at night" style="height:100%;min-height:340px;object-fit:cover;width:100%">
+	        </div>
+	      </div>
+	    </section>
+	
+	    <section class="section" id="services">
+	      <div class="container">
+	        <div class="eyebrow">Comprehensive Support</div>
+	        <h2>Private Relocation Services</h2>
+	        <p style="max-width:760px;margin-bottom:30px">Designed to help you settle quickly while protecting your privacy and time.</p>
+	        <div class="grid-3">
+	          <article class="card" style="padding:0;overflow:hidden">
+	            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80" alt="VIP airport arrival" style="height:220px;object-fit:cover;width:100%">
+	            <div style="padding:28px">
+	              <div class="icon">01</div>
+	              <h3>VIP Arrival Experience</h3>
+	              <p>Your transition begins before you leave the airport.</p>
+	              <ul class="clean">
+	                <li>Private airport meet-and-greet</li>
+	                <li>VIP immigration assistance</li>
+	                <li>Luxury airport transfers</li>
+	                <li>Private city orientation</li>
+	                <li>Temporary luxury accommodation</li>
+	              </ul>
+	            </div>
+	          </article>
+	          <article class="card" style="padding:0;overflow:hidden">
+	            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80" alt="Luxury property in Singapore" style="height:220px;object-fit:cover;width:100%">
+	            <div style="padding:28px">
+	              <div class="icon">02</div>
+	              <h3>Luxury Property Sourcing</h3>
+	              <p>Finding the right home quickly is critical for families relocating.</p>
+	              <ul class="clean">
+	                <li>Luxury apartment and landed property viewings</li>
+	                <li>Off-market properties</li>
+	                <li>Short-term serviced residences</li>
+	                <li>Lease negotiation support</li>
+	              </ul>
+	            </div>
+	          </article>
+	          <article class="card" style="padding:0;overflow:hidden">
+	            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="International school classroom" style="height:220px;object-fit:cover;width:100%">
+	            <div style="padding:28px">
+	              <div class="icon">03</div>
+	              <h3>Education Placement</h3>
+	              <p>Singapore is home to some of the most respected international schools in Asia.</p>
+	              <ul class="clean">
+	                <li>School shortlisting</li>
+	                <li>Admissions coordination</li>
+	                <li>Private school tours</li>
+	                <li>Application support</li>
+	              </ul>
+	            </div>
+	          </article>
+	          <article class="card" style="padding:0;overflow:hidden">
+	            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Hospitality and household staffing" style="height:220px;object-fit:cover;width:100%">
+	            <div style="padding:28px">
+	              <div class="icon">04</div>
+	              <h3>Household Staffing</h3>
+	              <p>We help recreate your accustomed comfort in Singapore.</p>
+	              <ul class="clean">
+	                <li>Private chefs</li>
+	                <li>Drivers</li>
+	                <li>Household staff</li>
+	                <li>Personal assistants</li>
+	                <li>Nannies and childcare</li>
+	              </ul>
+	            </div>
+	          </article>
+	          <article class="card" style="padding:0;overflow:hidden">
+	            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Business and wealth setup" style="height:220px;object-fit:cover;width:100%">
+	            <div style="padding:28px">
+	              <div class="icon">05</div>
+	              <h3>Business & Wealth Setup</h3>
+	              <p>For investors moving assets and operations to Singapore.</p>
+	              <ul class="clean">
+	                <li>Company incorporation</li>
+	                <li>Family office advisory</li>
+	                <li>Private banking introductions</li>
+	                <li>Office space sourcing</li>
+	                <li>Corporate service providers</li>
+	              </ul>
+	            </div>
+	          </article>
+	          <article class="card" style="padding:0;overflow:hidden" id="networking">
+	            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80" alt="Private networking event" style="height:220px;object-fit:cover;width:100%">
+	            <div style="padding:28px">
+	              <div class="icon">06</div>
+	              <h3>Private Networking & Social Integration</h3>
+	              <p>Relocating to a new country is not only about logistics — it is also about building meaningful connections.</p>
+	              <ul class="clean">
+	                <li>Private yacht networking evenings</li>
+	                <li>Investment dinners</li>
+	                <li>Golf networking days</li>
+	                <li>Wellness retreats</li>
+	                <li>Cultural events</li>
+	              </ul>
+	            </div>
+	          </article>
+	        </div>
+	      </div>
+	    </section>
+	
+	    <section class="section" id="lifestyle">
+	      <div class="container split">
+	        <div>
+	          <div class="eyebrow">Beyond Logistics</div>
+	          <h2>Luxury Lifestyle Concierge</h2>
+	          <p>Life in Singapore should be effortless and enjoyable — we ensure it is.</p>
+	          <ul class="clean" style="margin-top:18px">
+	            <li>Private yacht charters</li>
+	            <li>VIP restaurant reservations</li>
+	            <li>Personal shopping</li>
+	            <li>Luxury travel planning</li>
+	            <li>Private wellness coaches</li>
+	            <li>Exclusive experiences</li>
+	          </ul>
+	          <div class="panel" style="margin-top:22px">
+	            <div class="eyebrow">Private Yacht Networking In Singapore</div>
+	            <h3>Build trusted networks, effortlessly.</h3>
+	            <p>Elyff hosts invitation-only experiences designed for international investors and entrepreneurs who value privacy, quality conversations, and high-trust local introductions.</p>
+	          </div>
+	        </div>
+	        <div class="panel" style="padding:0;overflow:hidden">
+	          <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1400&q=80" alt="Luxury yacht lifestyle" style="height:100%;min-height:520px;object-fit:cover;width:100%">
+	        </div>
+	      </div>
+	    </section>
+	
+	    <section class="section" id="arrival-package">
+	      <div class="container split">
+	        <div class="panel" style="padding:0;overflow:hidden">
+	          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80" alt="Luxury hotel and city arrival" style="height:100%;min-height:520px;object-fit:cover;width:100%">
+	        </div>
+	        <div>
+	          <div class="eyebrow">Signature Experience</div>
+	          <h2>The Elyff Singapore Arrival Package</h2>
+	          <p>Our signature relocation experience is designed for families moving countries.</p>
+	          <div class="steps" style="margin-top:22px">
+	            <div class="step"><div class="step-no">01</div><div><h3>Airport VIP arrival</h3><p>Priority meet-and-greet and seamless onward transfer.</p></div></div>
+	            <div class="step"><div class="step-no">02</div><div><h3>Three nights in a luxury hotel</h3><p>Immediate comfort while the first days are coordinated.</p></div></div>
+	            <div class="step"><div class="step-no">03</div><div><h3>Private city orientation</h3><p>Concierge-guided familiarisation with key districts and daily essentials.</p></div></div>
+	            <div class="step"><div class="step-no">04</div><div><h3>School visits and consultations</h3><p>Shortlisted options and guided support for family decision-making.</p></div></div>
+	            <div class="step"><div class="step-no">05</div><div><h3>Property viewings</h3><p>Luxury apartments, landed homes, and serviced residences.</p></div></div>
+	            <div class="step"><div class="step-no">06</div><div><h3>30-day concierge support</h3><p>Post-arrival assistance to settle quickly and confidently.</p></div></div>
+	          </div>
+	          <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap">
+	            <a class="btn btn-primary" href="#contact">Enquire Now</a>
+	            <a class="btn btn-secondary" href="https://www.elyffconcierge.com" target="_blank" rel="noopener">Visit Website</a>
+	          </div>
+	        </div>
+	      </div>
+	    </section>
+	
+	    <section class="section" id="trusted-network">
+	      <div class="container">
+	        <div class="eyebrow">Trusted Partners</div>
+	        <h2>Our Trusted Network</h2>
+	        <div class="grid-4" style="margin-top:24px">
+	          <div class="card"><h3>Immigration Lawyers</h3><p>Trusted legal pathways and relocation support.</p></div>
+	          <div class="card"><h3>Private Banks</h3><p>Introductions for internationally mobile private clients.</p></div>
+	          <div class="card"><h3>Real Estate Specialists</h3><p>Luxury homes, off-market opportunities, and leases.</p></div>
+	          <div class="card"><h3>International Schools</h3><p>Admissions support and school placement guidance.</p></div>
+	          <div class="card"><h3>Corporate Service Providers</h3><p>Company incorporation and local operating support.</p></div>
+	          <div class="card"><h3>Hospitality Partners</h3><p>Luxury hotels and serviced residences for soft landing stays.</p></div>
+	          <div class="card"><h3>Lifestyle Partners</h3><p>Yachting, dining, wellness, and premium access.</p></div>
+	          <div class="card"><h3>Mobility Partners</h3><p>Airport transfers, chauffeur arrangements, and VIP movement.</p></div>
+	        </div>
+	      </div>
+	    </section>
+	
+	    
+	
+	    
+	
+	    <section class="section" id="contact">
+	      <div class="container contact-wrap">
+	        <div class="panel">
+	          <div class="eyebrow">07 • Confidential Contact</div>
+	          <h2>Request a private consultation.</h2>
+	          <p>Built for discreet inquiries from founders, investors, family offices and private households looking at Singapore relocation, business establishment and elite family onboarding.</p>
+	          <form>
+	            <input type="text" placeholder="Full name">
+	            <input type="text" placeholder="Family office / company / representative">
+	            <input type="email" placeholder="Email address">
+	            <input type="tel" placeholder="WhatsApp / mobile number">
+	            <select>
+	              <option selected>Urgency level</option>
+	              <option>Immediate / within 72 hours</option>
+	              <option>Within 2 weeks</option>
+	              <option>Within 1 to 3 months</option>
+	              <option>Exploring options</option>
+	            </select>
+	            <select>
+	              <option selected>Estimated net worth band</option>
+	              <option>USD 10M – 25M</option>
+	              <option>USD 25M – 100M</option>
+	              <option>USD 100M – 500M</option>
+	              <option>USD 500M+</option>
+	            </select>
+	            <input class="full" type="text" placeholder="Preferred corridor (example: Dubai to Singapore)">
+	            <textarea class="full" placeholder="Briefly describe what support you need: private aviation, company setup, local director, home search, school placement, chauffeur, family office support, or full relocation management."></textarea>
+	            <div class="full" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+	              <button class="btn btn-primary" type="button">Submit Confidential Request</button>
+	              <a class="btn btn-secondary" href="mailto:privateclient@elyff.com">privateclient@elyff.com</a>
+	            </div>
+	          </form>
+	        </div>
+	        <div class="panel">
+	          <div class="eyebrow">Direct Private Desk</div>
+	          <h3 style="font-family:'Cormorant Garamond',serif;font-size:38px">Elyff Concierge Private Client Office</h3>
+	          <p style="margin-bottom:18px">For premium inquiries regarding wealth relocation, family movement, Singapore landing strategy and long-term concierge support.</p>
+	          <div class="card" style="margin-bottom:14px">
+	            <strong style="display:block;margin-bottom:8px">24/7 Private Hotline</strong>
+	            <p>+65 XXXX XXXX</p>
+	          </div>
+	          <div class="card" style="margin-bottom:14px">
+	            <strong style="display:block;margin-bottom:8px">Private Client Email</strong>
+	            <p>privateclient@elyff.com</p>
+	          </div>
+	          <div class="card">
+	            <strong style="display:block;margin-bottom:8px">Confidentiality Standard</strong>
+	            <p>All inquiries are handled discreetly and routed through a controlled, relationship-led intake process suitable for premium families and their representatives.</p>
+	          </div>
+	        </div>
+	      </div>
+	    </section>
+	  </main>
+	
+	  <footer>
+	    <div class="container">
+	      <div class="footer-grid">
+	        <div>
+	          <div class="brand" style="margin-bottom:14px">
+	            <div class="logo-wrap"><img src="/mnt/data/Logo.jpg" alt="Elyff Concierge logo"></div>
+	            <div class="brand-text">
+	              <strong>Elyff Concierge</strong>
+	              <span>Private Concierge & Relocation Services</span>
+	            </div>
+	          </div>
+	          <p>A private client relocation and lifestyle platform designed for wealthy families, founders and strategic international households establishing a secure base in Singapore.</p>
+	        </div>
+	        <div>
+	          <strong>Services</strong>
+	          <p><a href="#services">VIP Arrival Experience</a></p>
+	          <p><a href="#services">Luxury Property Sourcing</a></p>
+	          <p><a href="#services">Education Placement</a></p>
+	          <p><a href="#lifestyle">Lifestyle Concierge</a></p>
+	        </div>
+	        <div>
+	          <strong>Explore</strong>
+	          <p><a href="#why-singapore">Why Singapore</a></p>
+	          <p><a href="#networking">Private Networking</a></p>
+	          <p><a href="#arrival-package">Arrival Package</a></p>
+	        </div>
+	        <div>
+	          <strong>Private Contact</strong>
+	          <p>enquiry@elyff.com</p>
+	          <p>+65 8479 4570</p>
+	          <p><a href="https://www.elyffconcierge.com" target="_blank" rel="noopener">elyffconcierge.com</a></p>
+	        </div>
+	      </div>
+	      <div class="copyright">
+	        <p>© 2026 Elyff. All rights reserved.</p>
+	        <p><a href="https://www.elyffconcierge.com" target="_blank" rel="noopener">www.elyffconcierge.com</a></p>
+	      </div>
+	    </div>
+	  </footer>
+	</body>
+	</html>
+	
+	
+	
